@@ -1,4 +1,4 @@
-# JobScrape frontend (React 19 + Bun 1.4.4) — scoped ignores.
+# JobScrape frontend (React 19 + Bun 1.5.0) — scoped ignores.
 # Root .gitignore already covers node_modules/dist; this file keeps
 # src/frontend self-describing when viewed or moved on its own.
 

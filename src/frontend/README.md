@@ -16,7 +16,7 @@
 > (self-hosted `src/client/fonts/`, offline-safe), tabular numerals, dense
 > readouts that wrap instead of overflowing.
 >
-> **Stack:** Bun `1.4.4` · React `19.3.1` · TypeScript `7.0.2` ·
+> **Stack:** Bun `1.5.0` · React `19.3.1` · TypeScript `7.1.2` ·
 > Tailwind CSS `4.3.5` · `bun test` + happy-dom + Testing Library.
 > No Node.js, no npm, no Vite, no Prettier/Biome.
 > UI guidance: [ui-skills](https://www.ui-skills.com/skills) via the
@@ -24,7 +24,7 @@
 
 ## Prerequisites
 
-- Bun `1.4.4` (`bun --version`).
+- Bun `1.5.0` (`bun --version`).
 - The .NET API running loopback-only on its `http` profile — the default, no
   cert and no admin step:
   `dotnet run --project src/backend/JobScrape.Api/JobScrape.Api.csproj --launch-profile http`

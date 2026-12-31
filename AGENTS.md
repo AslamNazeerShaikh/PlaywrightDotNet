@@ -33,7 +33,7 @@ Run the .NET API first, then the Bun BFF. The BFF proxies `/api/*` to the API. L
 - Health: `curl http://localhost:5207/api/v1/health` → `{"status":"healthy","timeUtc":"..."}`.
 - Logs: Serilog compact JSON to stdout plus rolling files in `src/backend/JobScrape.Api/artifacts/logs/`. Two expected `CollectionWithoutComparer` warnings (`ScrapeRun.Companies`, `ScrapeRunProgress.SeenExternalIds`) appear each boot; both lists are replaced whole, never mutated, so they are accepted. dotnet's own `Building...` and crash output stay plain text.
 
-**Frontend (Bun 1.4.4, React 19.3.1, Tailwind 4.3.5)**
+**Frontend (Bun 1.5.0, React 19.3.1, Tailwind 4.3.5)**
 - Dir: `src/frontend`. Install once: `bun install`.
 - Default (http) lane, no cert, no `.env`: `cd src/frontend && bun run dev:http` → BFF on `http://127.0.0.1:3000`, pinned to `http://127.0.0.1:5207`. The script blanks `BFF_TLS_*` itself, so a leftover `.env` from the https lane cannot break it; only `bun run dev` needs the https block.
 - Styles: `src/client/styles/globals.css` is linked directly and hot-reloads with the dev server; no watcher needed. `bun run dev:css`/`build:css` write a gitignored `generated.css` that nothing currently links.

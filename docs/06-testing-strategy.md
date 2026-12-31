@@ -2,7 +2,7 @@
 
 > **Goal:** a fast, trustworthy feedback loop for a browser-heavy system, without making CI depend on live websites.
 >
-> **Stack:** xUnit.net v3 `4.0.3` · `Microsoft.Playwright.Xunit.v3` `1.64.1` · NSubstitute `6.2.0` · SQLite/EF Core 11 · NetArchTest.
+> **Stack:** xUnit.net v3 `4.0.4` · `Microsoft.Playwright.Xunit.v3` `1.66.1` · SQLite/EF Core 11 · NetArchTest.
 
 ---
 
@@ -127,7 +127,7 @@ An xUnit v3 test project is an executable:
 </Project>
 ```
 
-Versions come from `Directory.Packages.props` (`xunit.v3` 4.0.3, adapter 4.0.1, test SDK 18.12.0).
+Versions come from `Directory.Packages.props` (`xunit.v3` 4.0.4, adapter 4.0.2, test SDK 18.13.0).
 
 ### 4.2 First test
 
