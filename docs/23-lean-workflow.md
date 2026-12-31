@@ -48,8 +48,8 @@ Read the role line in `.opencode/pstack-models.md` for each delegate. Pass it as
 | # | Role line | Model |
 |---|-----------|-------|
 | 1 | `hardest tasks`: redesign, cross-cutting change | `opencode-go/deepseek-v4.1-flash#max` |
-| 2 | `feature`, `refactoring`, `bug-fix`, `perf-issue` | `opencode/inkling-2-small-free#max` |
-| 3 | `chores`: pull, clean, format, graphify update | `opencode-go/beam-free#max` |
+| 2 | `feature`, `refactoring`, `bug-fix`, `perf-issue` | `opencode-go/muse-ember-1.1#max` |
+| 3 | `chores`: pull, clean, format, graphify update | `opencode-go/hy4-flash#high` |
 
 Omit `model` when the role line is missing or says `inherit-parent` or `auto`. Never use Cursor slugs such as `claude-opus-5-5-xhigh`. They are Cursor IDs and are not valid in this repo model map.
 
@@ -71,7 +71,7 @@ This appendix is lookup reference. It lists the pieces this workflow calls and w
 
 ### Pack 1: pstack core (project-local)
 
-Pstack ships inside the repo under `.opencode/`. It is a manual sync of `backnotprop/pstack` at `a6342ded`. See `docs/17-pstack-opencode.md` and `.opencode/SYNC-LOG.md`. There is no global harness config (skills, agents, commands, plugins, instructions) in `~/.config/opencode/`. It holds only CLI/UI settings. Project config is `.opencode/` plus `AGENTS.md`, plus plugin skills loaded through the superpowers entry in `.opencode/opencode.json`.
+Pstack ships inside the repo under `.opencode/`. It is a manual sync of `backnotprop/pstack` at `a6342ded`. See `docs/17-pstack-opencode.md` and `.opencode/SYNC-LOG.md`. There is no global harness config (skills, agents, commands, plugins, instructions) in `~/.config/opencode/`. It holds only CLI/UI settings. Project config is `.opencode/` plus `AGENTS.md`, plus plugin skills loaded through the vendored superpowers entry in `.opencode/opencode.json`.
 
 Router: `.opencode/skills/poteto-mode/SKILL.md` with 23 playbooks in `.opencode/skills/poteto-mode/playbooks/`. Slash entry is `.opencode/commands/poteto-mode.md`, which loads the skill and reads `.opencode/docs/harness/opencode.md` once per session for tool mappings. Pstack itself is documented in `docs/17-pstack-opencode.md`. See also `docs/18-harness-packs.md` and `.opencode/SYNC-LOG.md`.
 
@@ -122,13 +122,13 @@ Skills the lean workflow uses, all under `.opencode/skills/<name>/`. The lean sk
 
 `poteto-agent` (delegated work inside a playbook step) and `comment-sicko` (review-driven comment deletion) live in `.opencode/agents/`. `general` and `explore` are harness built-ins. Eight ECC agents in `.opencode/opencode.json` (`planner`, `code-reviewer`, `security-reviewer`, `tdd-guide`, `build-error-resolver`, `e2e-runner`, `doc-updater`, `refactor-cleaner`) back the `/plan`, `/code-review`, `/security`, `/build-fix`, `/e2e`, `/refactor-clean`, `/orchestrate`, and `/test-coverage` commands.
 
-### Pack 2: superpowers plugin
+### Pack 2: superpowers plugin (vendored local)
 
-Plugin line in `.opencode/opencode.json`: `superpowers@git+https://github.com/obra/superpowers.git`, installed at `22f0b46`. It ships a plugin that registers skills. No slash commands. No subagent definitions. Load with the `skill` tool by ID.
+Plugin line in `.opencode/opencode.json`: `./vendor/superpowers`, a vendored copy of `obra/superpowers` v7.1.0 (commit `522986d`). It ships a plugin that registers 15 skills. No slash commands. No subagent definitions. Load with the `skill` tool by ID.
 
 | # | Skill ID | Fires when | Lean use |
 |---|----------|------------|----------|
-| 1 | `using-superpowers` | every session | the 1% rule: check for a skill before any response |
+| 1 | `using-superpowers` | top-level session start (bootstrap; registered in all sessions) | the 1% rule: check for a skill before any response |
 | 2 | `brainstorming` | before any creative work or plan | yes, gate 2 above |
 | 3 | `systematic-debugging` | before any bug-fix hypothesis | yes, gate 1 above |
 | 4 | `test-driven-development` | before any implementation | yes, always, gate 5 above |
@@ -146,7 +146,7 @@ Plugin line in `.opencode/opencode.json`: `superpowers@git+https://github.com/ob
 
 ### Pack 3: ponytail
 
-Skill at `.opencode/skills/ponytail/SKILL.md`, from DietrichGebert/ponytail (`@dietrichgebert/ponytail`, MIT, attribution at `.opencode/ponytail-LICENSE`). The vendored copy asks the model to stay active for the whole session until `stop ponytail` or `normal mode`, but only as prose. Level persistence across turns needs the ponytail plugin, which is not in `opencode.json`. Slash entry is `.opencode/commands/ponytail.md`. Related commands: `/ponytail-audit`, `/ponytail-debt`, `/ponytail-gain`, `/ponytail-help`, `/ponytail-review`.
+Skill at `.opencode/skills/ponytail/SKILL.md`, from DietrichGebert/ponytail (`@dietrichgebert/ponytail` v5.4.0, MIT, attribution at `.opencode/ponytail-LICENSE`). The vendored copy asks the model to stay active for the whole session until `stop ponytail` or `normal mode`, but only as prose. Level persistence across turns needs the ponytail plugin, which is not in `opencode.json`; keeping it static avoids the plugin's out-of-repo mode-state file. Slash entry is `.opencode/commands/ponytail.md`. Related commands: `/ponytail-audit`, `/ponytail-debt`, `/ponytail-gain`, `/ponytail-help`, `/ponytail-review`, `/ponytail-task-to-pr`.
 
 | # | Level | Behavior |
 |---|-------|----------|

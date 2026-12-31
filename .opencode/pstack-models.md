@@ -3,23 +3,23 @@
 # Values are `provider/model#variant` (see `opencode models`; variants per model in `opencode api GET /api/model`). The variant carries the effort. Cursor slugs (claude-opus-5-5-xhigh, grok-4.7-xhigh-fast) are not valid here.
 # budget: large (xhigh)
 # chores: one-shot shell work with no code change to design (kill, clean, build, relaunch, shell checks, formatting, package upgrades, lockfile refresh, git pull/push, PR/CI status checks). A real line, not a comment: the comment form gets skipped.
-chores: opencode-go/beam-free#max
-# thinking: muse-spark runs #high, inkling-2-small-free runs #max, deepseek-v4.1-flash runs #max. DeepSeek carries hardest tasks, why synthesizer, architect runners, arena cross-judge pool, and interrogate reviewers.
-# parent session: run the interactive session on opencode-go/muse-spark-1.3-contributor#high; role lines below only affect subagents.
-feature, refactoring: opencode/inkling-2-small-free#max
-bug-fix: opencode/inkling-2-small-free#max
-perf-issue: opencode/inkling-2-small-free#max
-hillclimb: opencode/inkling-2-small-free#max
-judgment and prose: opencode-go/muse-spark-1.3-contributor#high
+chores: opencode-go/hy4-flash#high
+# thinking: deepseek-v4.1-flash runs #max (orchestrator, judgment, prose, synthesis); muse-ember-1.1 runs #max (codegen, workers, tooling); subq-savant-1.5 runs #max (research); hy4-flash runs #high (exploration, chores). All four models are live in the OpenCode v2.7.0 catalog; keep every provider/model#variant valid there.
+# parent session: use the interactive session's selected model; role lines below affect subagents only.
+feature, refactoring: opencode-go/muse-ember-1.1#max
+bug-fix: opencode-go/muse-ember-1.1#max
+perf-issue: opencode-go/muse-ember-1.1#max
+hillclimb: opencode-go/muse-ember-1.1#max
+judgment and prose: opencode-go/deepseek-v4.1-flash#max
 hardest tasks: opencode-go/deepseek-v4.1-flash#max
-how explorer: opencode/inkling-2-small-free#max
-how explainer: opencode-go/muse-spark-1.3-contributor#high
-why investigators: opencode/inkling-2-small-free#max
+how explorer: opencode-go/hy4-flash#high
+how explainer: opencode-go/deepseek-v4.1-flash#max
+why investigators: opencode-go/subq-savant-1.5#max
 why synthesizer: opencode-go/deepseek-v4.1-flash#max
-reflect tooling: opencode/inkling-2-small-free#max
-reflect judgment, divergent, synthesizer: opencode-go/muse-spark-1.3-contributor#high
-arena runners: opencode/inkling-2-small-free#max, opencode-go/muse-spark-1.3-contributor#high
-arena cross-judge pool: opencode-go/muse-spark-1.3-contributor#high, opencode-go/deepseek-v4.1-flash#max
-swarm workers: opencode/inkling-2-small-free#max
-architect runners: opencode-go/deepseek-v4.1-flash#max, opencode-go/muse-spark-1.3-contributor#high
-interrogate reviewers: opencode-go/deepseek-v4.1-flash#max, opencode-go/muse-spark-1.3-contributor#high
+reflect tooling: opencode-go/muse-ember-1.1#max
+reflect judgment, divergent, synthesizer: opencode-go/deepseek-v4.1-flash#max
+arena runners: opencode-go/muse-ember-1.1#max, opencode-go/deepseek-v4.1-flash#max
+arena cross-judge pool: opencode-go/deepseek-v4.1-flash#max, opencode-go/muse-ember-1.1#max
+swarm workers: opencode-go/muse-ember-1.1#max
+architect runners: opencode-go/deepseek-v4.1-flash#max, opencode-go/muse-ember-1.1#max
+interrogate reviewers: opencode-go/deepseek-v4.1-flash#max, opencode-go/muse-ember-1.1#max

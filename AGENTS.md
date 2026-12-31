@@ -81,6 +81,13 @@ Follow [Conventional Commits v1.0.0](https://www.conventionalcommits.org/en/v1.0
 - Any of the three missing — role/model, execution route, parallel plan — stop and resolve it before executing.
 - `deslop` ships from `cursor-team-kit` (`.opencode/skills/deslop/`, `/deslop` command).
 
+## Subagent briefs
+
+- Fresh subagents do not inherit chat or skill choices. State the goal, acceptance criteria, exact scope, decisions already made, constraints/known failures, and out-of-scope; point to plan/spec/file paths and SHAs instead of pasting chat.
+- Name the exact skill IDs a subagent must load, and tell it to load any others its task needs; it must load them with the `skill` tool and never claim an unloaded skill.
+- Define the return: findings ranked by severity with `file:line`, changed files, commands and results, unresolved risks. Reviewers stay read-only, spawn no subagents, and give a clear verdict.
+- Parallel work uses disjoint files and state; the parent owns validation and integration. Continue a child with its `sessionID` only when state is costly to move; otherwise spawn a fresh subagent.
+
 ## ECC (secondary workflow pack)
 
 - ECC commands live in `.opencode/commands/` (`/plan`, `/code-review`, `/security`, `/build-fix`, `/e2e`, `/refactor-clean`, `/orchestrate`, `/learn`, `/checkpoint`, `/verify`, `/eval`, `/update-docs`, `/test-coverage`, `/harness-audit`, `/quality-gate`, `/model-route`, `/loop-start`, `/loop-status`, `/skill-create`) backed by 8 agents in `.opencode/opencode.json` (`planner`, `code-reviewer`, `security-reviewer`, `tdd-guide`, `build-error-resolver`, `e2e-runner`, `doc-updater`, `refactor-cleaner`) and consolidated rules in `.opencode/instructions/INSTRUCTIONS.md` (auto-loaded). No plugin hooks/tools (not built); instinct system, language-specific agents/reviewers (go/rust/java/kotlin/cpp/php/ruby), `setup-pm`, `security-scan` (needs AgentShield), and ECC `/tdd` (name owned by pstack) are skipped. See [docs/18-harness-packs.md](docs/18-harness-packs.md).
@@ -89,6 +96,12 @@ Follow [Conventional Commits v1.0.0](https://www.conventionalcommits.org/en/v1.0
 ## OpenCode config scope
 
 - OpenCode configuration for this repo is project-local only: `.opencode/` and this file. There is no global `~/.config/opencode/` config (no global skills, agents, commands, plugins, or instructions), so sessions here see only what the repo ships.
+- Superpowers is vendored unmodified at `.opencode/vendor/superpowers/` (`obra/superpowers` v7.1.0, commit `522986d`) and loaded as local plugin `./vendor/superpowers`. Update by replacing the vendor tree with a new upstream tag, never by editing vendor files or adding a git-installed plugin.
+- Graphify is the local plugin `.opencode/plugins/graphify.js` (auto-discovered). Pstack, ECC, UI skills, and ponytail live directly under `.opencode/`; ponytail is static v5.4.0 (skills and commands, no plugin state). Project skills live in `.opencode/skills/`, vendored Superpowers skills in `.opencode/vendor/superpowers/skills/`, agents in `.opencode/agents/` plus the ECC agents in `.opencode/opencode.json`, and commands in `.opencode/commands/`.
+
+## Model routing
+
+- `.opencode/pstack-models.md` is the active role map for delegated work. Keep every model ID and `#variant` valid in the live catalog (`opencode models`, `opencode api GET /api/model`); never leave retired model names in active config, skills, or current docs. Historical snapshots and dated plans/specs may retain retired IDs only when clearly marked historical.
 
 ## Response formatting
 
