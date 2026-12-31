@@ -5,6 +5,15 @@ Source of truth: https://github.com/backnotprop/pstack (standalone mirror of `cu
 Vendor packs (dotnet, testing, UI, graphify) and ECC are synced separately; see `docs/18-harness-packs.md`.
 The `.claude/` tree is a separate port checkout and is never touched by these syncs.
 
+## 2026-12-31 — AngularStudy comparison: vendored superpowers, ponytail v5.4.0, live model map
+
+- Compared the project-local OpenCode setup in `/Users/aslamshaikh/Projects/AngularStudy` against this repo. Adopted its self-contained plugin pinning and refreshes; did not copy its Angular-focused packs or fixed-agent model-roles plugin.
+- Superpowers: replaced the git package entry (`superpowers@git+https://github.com/obra/superpowers.git`, cached v7.0.2 at `22f0b46`) with the unmodified vendored `obra/superpowers` v7.1.0 tree at `.opencode/vendor/superpowers/` (commit `522986d`), loaded as `./vendor/superpowers` in `.opencode/opencode.json`. No git cache or network lookup at load time.
+- Ponytail: updated static skills/commands to v5.4.0 (commit `4b36f09c`): `ponytail-review` and `ponytail-help` text, `ponytail-review` command, new `ponytail-task-to-pr` skill and command. Kept it static (no plugin) so no mode-state file is written outside the repo. Local delta: adapted the `ponytail-task-to-pr` command to load the hidden skill via the `skill` tool instead of upstream's nonexistent plugin path.
+- Model map (`pstack-models.md`, lean skill, `docs/23`, `docs/24`): retired IDs `opencode/inkling-2-small-free#max`, `opencode-go/beam-free#max`, and `opencode-go/muse-spark-1.3-contributor#high` replaced with live v2.7.0 models: codegen/workers `opencode-go/muse-ember-1.1#max`, judgment/synthesis `opencode-go/deepseek-v4.1-flash#max`, research `opencode-go/subq-savant-1.5#max`, quick/explore/chores `opencode-go/hy4-flash#high`. Variants verified against `opencode api GET /api/model` for a private project server.
+- Matt Pocock subset sync: refreshed `domain-modeling` (SKILL/ADR/GLOSSARY), `grilling`, and `improve-codebase-architecture` (SKILL/HTML report) from upstream `558baad` via the AngularStudy vendor; preserved local `license: MIT` frontmatter and `Source:` attribution lines.
+- Docs/instructions: `AGENTS.md` (subagent briefs, vendor/config scope, model routing), `docs/18-harness-packs.md` (superpowers vendor + ponytail static sections), and ECC model-selection text in `.opencode/instructions/INSTRUCTIONS.md`. The `.claude/` tree is untouched.
+
 ## 2026-11-17 — local divergence: reply evidence rule (both trees)
 
 Deliberate local change, not upstream: the Writing the reply evidence bullet now groups sources once per section instead of tagging every sentence, and keeps verify-before-claim as its own bullet. Mirrored in `.opencode/skills/poteto-mode/SKILL.md` and `.claude/skills/poteto-mode/SKILL.md`. Future pstack re-vendors must preserve this divergence.

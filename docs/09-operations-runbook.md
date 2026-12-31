@@ -11,7 +11,7 @@
 > This runbook's `JobLens.Cli` references describe the design target; no CLI, `doctor`, scheduler, or export exists. The implemented operator path is the loopback API plus the cockpit, and only Naukri has an adapter.
 
 ```bash
-# 1. Build (copies the Playwright 1.64.1 driver into the API output).
+# 1. Build (copies the Playwright 1.66.1 driver into the API output).
 dotnet build src/backend/JobScrape.slnx
 
 # 2. Install Chromium once per Playwright version (only the bundled

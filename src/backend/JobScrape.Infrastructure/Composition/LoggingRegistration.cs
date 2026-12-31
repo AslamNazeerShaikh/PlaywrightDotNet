@@ -118,7 +118,8 @@ namespace JobScrape.Infrastructure.Composition
                             retainedFileTimeLimit: TimeSpan.FromDays(options.RetentionDays)
                         )
                     );
-                    AddAsyncFileSink(logger, sink => sink.File(
+                    AddAsyncFileSink(logger, sink =>
+                        sink.File(
                             Path.Combine(directory, $"{prefix}-.log"),
                             outputTemplate: PlainTextOutputTemplate,
                             formatProvider: CultureInfo.InvariantCulture,
@@ -136,7 +137,8 @@ namespace JobScrape.Infrastructure.Composition
                             rollOnFileSizeLimit: true,
                             retainedFileCountLimit: 336,
                             retainedFileTimeLimit: TimeSpan.FromDays(options.PlainTextRetentionDays)
-                        ));
+                        )
+                    );
                 },
                 preserveStaticLogger: true
             );

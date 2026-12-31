@@ -16,7 +16,7 @@
 > (self-hosted `src/client/fonts/`, offline-safe), tabular numerals, dense
 > readouts that wrap instead of overflowing.
 >
-> **Stack:** Bun `1.4.4` · React `19.3.1` · TypeScript `7.0.2` ·
+> **Stack:** Bun `1.5.0` · React `19.3.1` · TypeScript `7.1.2` ·
 > Tailwind CSS `4.3.5` · `bun test` + happy-dom + Testing Library.
 > No Node.js, no npm, no Vite, no Prettier/Biome.
 > UI guidance: [ui-skills](https://www.ui-skills.com/skills) via the
@@ -24,7 +24,7 @@
 
 ## Prerequisites
 
-- Bun `1.4.4` (`bun --version`).
+- Bun `1.5.0` (`bun --version`).
 - The .NET API running loopback-only on its `http` profile — the default, no
   cert and no admin step:
   `dotnet run --project src/backend/JobScrape.Api/JobScrape.Api.csproj --launch-profile http`
@@ -44,10 +44,10 @@ cd src/frontend && bun run dev:http
 ```
 
 Open `http://127.0.0.1:3000/#/overview`. `dev:http` pins
-`DOTNET_API_URL=http://127.0.0.1:5207` and sets no `NODE_EXTRA_CA_CERTS`, so a
-fresh clone needs no `.env` at all. If you do copy `.env.example`, use its
-commented http-only block: the active block there is the https lane, whose
-`BFF_TLS_*` paths would otherwise make the BFF look for cert files.
+`DOTNET_API_URL=http://127.0.0.1:5207` and blanks `BFF_TLS_*` itself, so a
+fresh clone needs no `.env` at all and a leftover https-lane `.env` cannot
+break it. `dev` (the HTTPS lane) is the only script that needs the https
+block in `.env`.
 
 Verify: `curl http://localhost:5207/api/v1/health` (API),
 `curl http://127.0.0.1:3000/api/v1/health` (BFF proxy, must return `healthy`,
@@ -58,7 +58,7 @@ which also proves Bun booted without a CA file).
 | Command                                   | What it does                                             |
 | ----------------------------------------- | -------------------------------------------------------- |
 | `bun install`                             | Resolve + install; writes `bun.lock` (committed).        |
-| `bun run dev:http`                        | Default lane: BFF with HMR on `http://127.0.0.1:3000`, pinned to `http://127.0.0.1:5207`; no cert, no `.env`. Run `bun run dev:css` alongside when editing styles. |
+| `bun run dev:http`                        | Default lane: BFF with HMR on `http://127.0.0.1:3000`, pinned to `http://127.0.0.1:5207`; no cert, no `.env`. Styles live in `src/client/styles/globals.css`, which is linked directly and hot-reloads with the dev server; no watcher needed. |
 | `bun run dev`                             | HTTPS lane: BFF with HMR (`:3000`, HTTPS) + Tailwind watcher, in parallel. Needs the optional cert setup below; no manual export (scripts carry `NODE_EXTRA_CA_CERTS`). |
 | `bun run build`                           | CSS → client bundle → server bundle, into `dist/`.       |
 | `bun run start`                           | Serve the production build (`NODE_ENV=production`).      |

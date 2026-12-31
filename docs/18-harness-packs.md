@@ -66,6 +66,40 @@ allows it, verbatim copies, deltas recorded here.
   1:1: `commands/`, `prompts/agents/`, `instructions/`), re-run the
   validation below.
 
+## Superpowers (vendored local plugin)
+
+- Source: <https://github.com/obra/superpowers>, v7.1.0 at commit
+  `522986dabe61efd8bee711a6ffe30df679cf6195` (MIT; license kept in
+  `.opencode/vendor/superpowers/LICENSE`).
+- Installed: `.opencode/vendor/superpowers/` (`index.js`, `package.json`,
+  `LICENSE`, `.opencode/plugins/superpowers.js`, and all 15 `skills/`),
+  loaded by `.opencode/opencode.json` as `./vendor/superpowers`. It
+  registers 15 skills and injects `using-superpowers` for top-level
+  sessions only. No slash commands or agents ship with it.
+- Update: replace the vendor tree with a checkout of the new upstream tag
+  (keep it unmodified), update the version/commit here, in `AGENTS.md`, and
+  in `docs/23-lean-workflow.md`, then reload OpenCode (`/restart` or
+  `opencode service restart`) and verify `opencode plugin list` shows
+  `superpowers` from the local path. The old git-installed package line was
+  removed so no plugin cache is needed.
+
+## Ponytail (static v5.4.0)
+
+- Source: <https://github.com/DietrichGebert/ponytail> v5.4.0 at commit
+  `4b36f09c2754e7663f93afe1ee8b79b684e59356` (MIT; license at
+  `.opencode/ponytail-LICENSE`).
+- Installed: 7 skills under `.opencode/skills/ponytail*` and 7 commands
+  under `.opencode/commands/ponytail*.md`, including `ponytail-task-to-pr`.
+  It stays static (not a plugin) on purpose: the plugin would persist mode
+  state outside the repo. Mode rules apply as prose from the skill/command.
+- Local delta: `.opencode/commands/ponytail-task-to-pr.md` replaces the
+  upstream plugin-path instruction (`skills/ponytail-task-to-pr/SKILL.md in
+  the ponytail plugin`) with a direct `skill` tool load, because this
+  static install has no ponytail plugin. Re-apply that adaptation after
+  copying upstream commands.
+- Update: copy changed skill and command files from the upstream tree; do
+  not add the plugin unless out-of-repo mode-state files are approved.
+
 ## Caveman (removed)
 
 Caveman was a machine-global OpenCode install (`~/.config/opencode/`). It was
@@ -73,7 +107,7 @@ removed with the rest of the global OpenCode config on 2026-11-07 so this
 repo's OpenCode setup is project-local only. The repo never carried caveman
 files.
 
-## Validation (both)
+## Validation (all packs)
 
 - `python3` frontmatter sweep: every `.opencode/skills/*/SKILL.md` has
   `name` == directory (lowercase hyphenated) and `description` 1–1024 chars.

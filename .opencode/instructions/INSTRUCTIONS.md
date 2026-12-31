@@ -217,7 +217,7 @@ No user prompt needed:
 
 ### Model Selection Strategy
 
-Routine delegates run on the parent chat model (`inherit-parent` in `.opencode/pstack-models.md`):
+Routine delegates follow their role's line in `.opencode/pstack-models.md` (or the parent chat model when the role says `inherit-parent` or `auto`):
 - Lightweight agents with frequent invocation
 - Pair programming and code generation
 - Worker agents in multi-agent systems
